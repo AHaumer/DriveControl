@@ -2,14 +2,6 @@ within DriveControl;
 package UsersGuide "User's Guide"
    extends Modelica.Icons.Information;
 
-
-
-
-
-
-
-
-
    annotation (DocumentationClass=true, Documentation(info="<html>
 <p>
 The structure and parameterization of <b>cascaded controller</b> for electric drives are explained, 

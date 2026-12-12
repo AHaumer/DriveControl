@@ -1,6 +1,5 @@
 within DriveControl.Icons;
 partial package Recordpackage "Icon for records package"
-
    annotation (Icon(coordinateSystem(preserveAspectRatio=true, extent={{-100,-100},{100,100}}), graphics={
          Rectangle(
            origin={0,-1},

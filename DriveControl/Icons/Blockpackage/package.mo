@@ -1,6 +1,5 @@
 within DriveControl.Icons;
 partial package Blockpackage "Icon for blocks package"
-
   annotation (Icon(coordinateSystem(preserveAspectRatio=true, extent={{-100,-100},{100,100}}),
         graphics={
         Polygon(

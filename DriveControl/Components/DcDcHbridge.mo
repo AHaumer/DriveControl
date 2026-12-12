@@ -6,8 +6,8 @@ model DcDcHbridge "DC/DC H-bridge"
   Modelica.Electrical.PowerConverters.DCDC.Control.SignalPWM signalPWM(
       useConstantDutyCycle=false, f=data.fS)
     annotation (Placement(transformation(extent={{-10,10},{10,30}})));
-  ObsoleteModelica4.Electrical.PowerConverters.DCDC.Control.VoltageToDutyCycle
-    voltageToDutyCycle(vMax=data.VMax) annotation (Placement(transformation(
+  Modelica.Electrical.PowerConverters.DCDC.Control.Voltage2DutyCycle
+    voltageToDutyCycle(VLim=data.VMax) annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=90,
         origin={0,-20})));
