@@ -2,14 +2,14 @@ within ;
 package DriveControl "Library to demonstrate control of electrical drives"
 
   annotation (uses(Modelica(version="4.1.0")),
-    version="2.6.0 dev", versionDate="2026-xx-xx",
+    version="2.5.1", versionDate="2026-12-14",
     preferredView="info", Documentation(info="<html>
 <p><a href=\"https://www.oth-regensburg.de/en/faculties/electrical-engineering-and-information-technology.html\"><img src=\"modelica://DriveControl/Resources/Images/OTH_EI.png\" align=\"middle\"></a> 
    <a href=\"http://www.edrives.eu/\"><img src=\"modelica://DriveControl/Resources/Images/EDrives.png\" align=\"middle\"></a></p>
 <p>
 This library demonstrates the <b>control of electric drives</b>.<br> 
-It is an improved version used for the <a href=\"modelica://DriveControl/Resources/DriveControl2p.pdf\">tutorial</a> 
-held at the <a href=\"https://modelica.org/events/modelica2017\">12<sup>th</sup> Modelica Conference 2017</a> in Prague.
+It is an improved version used for the <a href=\"modelica://DriveControl/Resources/Documents/DriveControl2p.pdf\">tutorial</a> 
+held at the <a href=\"https://2017.international.conference.modelica.org/\">12<sup>th</sup> Modelica Conference 2017</a> in Prague.
 </p>
 </html>"),
   Icon(graphics={                      Rectangle(
