@@ -3,6 +3,10 @@ class ReleaseNotes "Release notes"
 extends Modelica.Icons.ReleaseNotes;
 
 annotation (Documentation(info="<html>
+<h5>Version 2.5.0, 2026-12-14</h5>
+<ul>
+<li>Updated to MSL 4.1.0, added reference results</li>
+</ul>
 <h5>Version 2.4.0, 2017-04-30</h5>
 <ul>
 <li>Improved version for Modelica Conference</li>

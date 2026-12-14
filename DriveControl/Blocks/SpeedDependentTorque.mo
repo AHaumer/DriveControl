@@ -14,11 +14,11 @@ block SpeedDependentTorque "Load torque dependent on speed"
 equation
   y = (if time<startTime then 0 else 1)*tauN*(
     if speedDependency==DriveControl.Types.SpeedDependency.Quadratic then smooth(1, if u>=0 then (u/wN)^2 else -(u/wN)^2)
-       elseif
+        elseif
            speedDependency==DriveControl.Types.SpeedDependency.Linear then u/wN
-       elseif
+        elseif
            speedDependency==DriveControl.Types.SpeedDependency.Constant then (if abs(u)>=w0 then sign(u) else (u/w0))
-       else
+        else
          1);
   annotation (                     Documentation(info="<html>
 <p>

@@ -1,0 +1,5 @@
+time
+inverter.voltageMot.v
+inverter.currentMot.i
+inverter.currentSrc.i
+motor.w
