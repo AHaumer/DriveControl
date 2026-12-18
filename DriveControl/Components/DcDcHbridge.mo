@@ -31,7 +31,7 @@ equation
   annotation (Icon(coordinateSystem(preserveAspectRatio=false), graphics={
         Text(
           extent={{-100,130},{100,100}},
-          lineColor={28,108,200},
+          textColor={28,108,200},
           textString="%name"),
         Line(
           points={{-20,30},{-20,-30}},

@@ -11,12 +11,12 @@ block LimPI "limited PI-controller with anti-windup and feedforward"
     annotation(Dialog(group="FeedForward"), Evaluate=true);
   parameter Real kFF(unit="1")=1 "FeedForward gain"
     annotation(Dialog(group="FeedForward", enable=FeedForward));
-  parameter DriveControl.Types.Limitation limitation=DriveControl.Types.Limitation.Constant "Type of limits"
-    annotation(Dialog(group="Limitation"), Evaluate=true);
+  parameter DriveControl.Types.Limitation limitation=DriveControl.Types.Limitation.Constant
+    "Type of limits" annotation (Dialog(group="Limitation"), Evaluate=true);
   parameter Real YMax = inf "Upper limit of output"
-    annotation(Dialog(group="Limitation", enable=limitation==DriveControl.Types.Limitation.Constant));
+    annotation(Dialog(group="Limitation", enable=limitation == DriveControl.Types.Limitation.Constant));
   parameter Real YMin=-YMax "Lower limit of output"
-    annotation(Dialog(group="Limitation", enable=limitation==DriveControl.Types.Limitation.Constant));
+    annotation(Dialog(group="Limitation", enable=limitation == DriveControl.Types.Limitation.Constant));
   parameter Modelica.Blocks.Types.Init initType=Modelica.Blocks.Types.Init.NoInit
     "Type of initialization (1: no init, 2: steady state, 3: initial state, 4: initial output)"
     annotation(Evaluate=true,
@@ -49,25 +49,30 @@ block LimPI "limited PI-controller with anti-windup and feedforward"
         extent={{-10,10},{10,-10}},
         rotation=270,
         origin={30,-30})));
-  Modelica.Blocks.Interfaces.RealInput yMax if limitation<>DriveControl.Types.Limitation.Constant "Upper limit of output"
+  Modelica.Blocks.Interfaces.RealInput yMax if limitation <> DriveControl.Types.Limitation.Constant
+                                                                                                  "Upper limit of output"
     annotation (Placement(transformation(extent={{-140,40},{-100,80}})));
-  Modelica.Blocks.Interfaces.RealInput yMin if limitation==DriveControl.Types.Limitation.Variable "Lower limit of output"
+  Modelica.Blocks.Interfaces.RealInput yMin if limitation == DriveControl.Types.Limitation.Variable
+                                                                                                  "Lower limit of output"
     annotation (Placement(transformation(extent={{-140,-80},{-100,-40}})));
 protected
   Modelica.Blocks.Sources.Constant zeroFF(k=0) if not FeedForward
     annotation (Placement(transformation(extent={{30,-90},{10,-70}})));
   Modelica.Blocks.Sources.Constant zeroI(k=0) if not useI
     annotation (Placement(transformation(extent={{-50,-90},{-30,-70}})));
-  Modelica.Blocks.Math.Gain negate(final k=-1) if limitation==DriveControl.Types.Limitation.Symmetrical
+  Modelica.Blocks.Math.Gain negate(final k=-1) if limitation == DriveControl.Types.Limitation.Symmetrical
     annotation (Placement(transformation(
         extent={{-4,-4},{4,4}},
         rotation=270,
         origin={40,48})));
-  Modelica.Blocks.Sources.Constant constantUpperLimit(k=YMax) if limitation==DriveControl.Types.Limitation.Constant
+  Modelica.Blocks.Sources.Constant constantUpperLimit(k=YMax) if limitation ==
+    DriveControl.Types.Limitation.Constant
     annotation (Placement(transformation(extent={{80,50},{60,70}})));
-  Modelica.Blocks.Sources.Constant constantLowerLimit(k=YMin) if limitation==DriveControl.Types.Limitation.Constant
+  Modelica.Blocks.Sources.Constant constantLowerLimit(k=YMin) if limitation ==
+    DriveControl.Types.Limitation.Constant
     annotation (Placement(transformation(extent={{80,-70},{60,-50}})));
-  Modelica.Blocks.Sources.Constant zeroLowerLimit(k=0) if limitation==DriveControl.Types.Limitation.Unidirectional
+  Modelica.Blocks.Sources.Constant zeroLowerLimit(k=0) if limitation ==
+    DriveControl.Types.Limitation.Unidirectional
     annotation (Placement(transformation(extent={{80,-100},{60,-80}})));
 initial equation
   if initType == Init.SteadyState and useI then
@@ -77,18 +82,6 @@ initial equation
   elseif initType == Init.InitialOutput then
     add3.y = y_start;
   end if;
-
-
-
-
-
-
-
-
-
-
-
-
 equation
   connect(addAntiWindup.y, integrator.u) annotation (Line(points={{-59,-20},{-55.5,
           -20},{-52,-20}}, color={0,0,127}));
@@ -145,7 +138,7 @@ equation
           fillPattern=FillPattern.Solid),
         Text(
           extent={{0,6},{60,-56}},
-          lineColor={192,192,192},
+          textColor={192,192,192},
           textString="PI")}),                                    Diagram(
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>

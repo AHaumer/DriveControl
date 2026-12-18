@@ -1,7 +1,8 @@
 within DriveControl.Components;
 model Load "Mechanical load model"
   extends Modelica.Mechanics.Rotational.Interfaces.PartialOneFlangeAndSupport;
-  parameter DriveControl.Types.SpeedDependency speedDependency=DriveControl.Types.SpeedDependency.Linear "Speed dependency of torque";
+  parameter DriveControl.Types.SpeedDependency speedDependency=DriveControl.Types.SpeedDependency.Linear
+    "Speed dependency of torque";
   parameter Modelica.Units.SI.Torque tauN "Nominal torque at nominal speed";
   parameter Modelica.Units.SI.AngularVelocity wN(displayUnit="rpm") = 1
     "Nominal speed" annotation (Dialog(enable=(speedDependency == DriveControl.Types.SpeedDependency.Linear
@@ -60,13 +61,13 @@ equation
           fillPattern=FillPattern.Solid),
         Text(
           extent={{-100,130},{100,100}},
-          lineColor={0,0,255},
+          textColor={0,0,255},
           textString="%name"),
         Line(points={{-92,0},{-76,36},{-54,62},{-30,80},{-14,88},{10,92},{
               26,90},{46,80},{64,62}}, smooth=Smooth.Bezier),
         Text(
           extent={{-100,-30},{100,-50}},
-          lineColor={28,108,200},
+          textColor={28,108,200},
           textString="start: %startTime")}),                     Diagram(
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>

@@ -123,15 +123,11 @@ equation
           fillPattern=FillPattern.Solid),
         Text(
           extent={{0,-50},{100,-70}},
-          lineColor={0,0,127},
-          fillColor={255,255,255},
-          fillPattern=FillPattern.Solid,
-          textString="DC out"),
+          textColor={0,0,127},
+            textString="DC out"),
         Text(
           extent={{-100,70},{0,50}},
-          lineColor={0,0,127},
-          fillColor={255,255,255},
-          fillPattern=FillPattern.Solid,
+          textColor={0,0,127},
           textString="DC in"),
         Line(
           points={{-100,-100},{100,100}},
@@ -143,7 +139,7 @@ equation
           fillPattern=FillPattern.Solid),
         Text(
           extent={{-100,130},{100,100}},
-          lineColor={28,108,200},
+          textColor={28,108,200},
           textString="%name")}),
                               Diagram(coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>

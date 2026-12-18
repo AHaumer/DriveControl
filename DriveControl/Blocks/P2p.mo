@@ -56,7 +56,7 @@ initial equation
   end if;
 equation
   der(y) = v;
-  moving = time >= tS + t0 and time <= tS + t0 + tA + tC + tD;
+  moving = time >= tS + t0 and time < tS + t0 + tA + tC + tD;
   if time < tS + t0 then
     a = 0;
     v = vIni;

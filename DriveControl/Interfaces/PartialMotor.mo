@@ -95,6 +95,6 @@ Partial model of a DC motor with commonly used connectors, measurements, bus, da
               fillPattern=FillPattern.Solid),
         Text(
           extent={{-100,100},{100,70}},
-          lineColor={28,108,200},
+          textColor={28,108,200},
           textString="%name")}));
 end PartialMotor;

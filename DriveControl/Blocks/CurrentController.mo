@@ -50,7 +50,7 @@ equation
           -40},{100.1,-40},{100.1,-0.1}}, color={0,0,127}));
   annotation (Icon(graphics={Text(
           extent={{-100,20},{100,-20}},
-          lineColor={28,108,200},
+          textColor={28,108,200},
           textString="current")}), Documentation(info="<html>
 <p>
 Current controller as explained in the <a href=\"modelica://DriveControl.UsersGuide.CurrentController\">User's guide, Current controller</a>.

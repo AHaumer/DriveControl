@@ -54,7 +54,7 @@ equation
           -8},{10,-60},{100.1,-60},{100.1,-0.1}}, color={0,0,127}));
   annotation (Icon(graphics={Text(
           extent={{-100,20},{100,-20}},
-          lineColor={28,108,200},
+          textColor={28,108,200},
           textString="speed")}), Documentation(info="<html>
 <p>
 Speed controller as explained in the <a href=\"modelica://DriveControl.UsersGuide.SpeedController\">User's guide, Speed controller</a>.

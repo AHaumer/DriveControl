@@ -118,7 +118,7 @@ record Data "Data of the whole drive, including load and controller"
     annotation (Dialog(tab="Controller", group="Position controller"));
 annotation(defaultComponentPrefixes="parameter", defaultComponentName="data", Icon(graphics={   Text(
           extent={{-100,-14},{100,-36}},
-          lineColor={28,108,200},
+          textColor={28,108,200},
           textString="%drive")}),
     preferredView="info", Documentation(info="<html>
 <p>

@@ -55,14 +55,14 @@ equation
   connect(signalVoltage.p, powerSensor2.pc) annotation (Line(points={{50,30},{
           50,30},{50,80},{60,80}},
                                 color={0,0,255}));
-  connect(powerSensor1.power, feedback.u2) annotation (Line(points={{-78,69},{
-          -78,69},{-78,60},{10,60},{10,48}},
+  connect(powerSensor1.power, feedback.u2) annotation (Line(points={{-80,69},{-78,
+          69},{-78,60},{10,60},{10,48}},
                                            color={0,0,127}));
   connect(limiter.y, deadTime.u) annotation (Line(points={{6.66134e-016,-19},{
           6.66134e-016,-47.5},{0,-47.5},{0,-12}},
                                      color={0,0,127}));
   connect(deadTime.y, signalVoltage.v)
-    annotation (Line(points={{8.88178e-016,11},{8.88178e-016,20},{43,20}},
+    annotation (Line(points={{0,11},{0,20},{38,20}},
                                                         color={0,0,127}));
   connect(powerSensor1.pc,src_p)  annotation (Line(points={{-80,80},{-80,80},{
           -100,80},{-100,60}}, color={0,0,255}));
@@ -77,10 +77,10 @@ equation
   connect(src_n, powerSensor1.nv) annotation (Line(points={{-100,-60},{-70,-60},
           {-70,70}},                     color={0,0,255}));
   connect(integrator.y, signalCurrent.i)
-    annotation (Line(points={{-31,40},{-43,40}},          color={0,0,127}));
+    annotation (Line(points={{-31,40},{-38,40}},          color={0,0,127}));
   connect(feedback.y, integrator.u)
     annotation (Line(points={{1,40},{-2,40},{-8,40}}, color={0,0,127}));
-  connect(powerSensor2.power, feedback.u1) annotation (Line(points={{62,69},{62,
+  connect(powerSensor2.power, feedback.u1) annotation (Line(points={{60,69},{62,
           69},{62,40},{18,40}}, color={0,0,127}));
   connect(negate.y, limiter.limit2)
     annotation (Line(points={{8,-55.6},{8,-42}}, color={0,0,127}));
@@ -95,7 +95,7 @@ equation
   annotation (Icon(coordinateSystem(preserveAspectRatio=false), graphics={
         Text(
           extent={{-100,130},{100,100}},
-          lineColor={28,108,200},
+          textColor={28,108,200},
           textString="%name"),
         Line(
           points={{-20,30},{-20,-30}},

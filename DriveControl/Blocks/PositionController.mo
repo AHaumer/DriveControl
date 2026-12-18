@@ -33,7 +33,7 @@ equation
           50},{-90,50},{-90,30},{100.1,30},{100.1,-0.1}}, color={0,0,127}));
   annotation (Icon(coordinateSystem(initialScale=0.1), graphics={Text(
           extent={{-100,20},{100,-20}},
-          lineColor={28,108,200},
+          textColor={28,108,200},
           textString="position")}), Diagram(coordinateSystem(initialScale=
             0.1)),
     Documentation(info="<html>
