@@ -30,12 +30,12 @@ the gain crossover frequency is the geometric mean of T<sub>i</sub> and T<sub>su
 <b>Note:</b> 
 The load torque acts as a disturbance, but cannot be compensated by a feed-forward.  
 The speed that can be demanded to the drive is limited. 
-Therefore we use a <br><a href=\"modelica://DriveControl.Blocks.LimPI\">limited PI controller with feed-forward = 0 and anti-windup</a>. 
-Since maximum acceleration (defined by maximum torque) is limited, a <a href=\"modelica://DriveControl.Blocks.SlewRateLimiter\">SlewRateLimiter block</a> 
+Therefore we use a <br><a href=\"modelica://DriveControl.Blocks.Continuous.LimitedPI\">limited PI controller with feed-forward = 0 and anti-windup</a>. 
+Since maximum acceleration (defined by maximum torque) is limited, a <a href=\"modelica://DriveControl.Blocks.Continuous.SlewRateLimiter\">SlewRateLimiter block</a> 
 can be used to limit torque.
 </p>
 <p>
-The example <a href=\"modelica://DriveControl.Examples.SpeedControlled\">SpeedControlled</a>
+The example <a href=\"modelica://DriveControl.Examples.Continuous.SpeedControlled\">SpeedControlled</a>
 applies a reference speed step (which is unphysical!) to the speed controlled drive at stand still, 
 the load torque is linearly dependent on speed switched on after no-load start to demonstrate the effect of a disturbance. 
 </p>

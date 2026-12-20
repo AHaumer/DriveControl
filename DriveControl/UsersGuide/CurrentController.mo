@@ -33,10 +33,10 @@ The small time constants of the inverter and the smoothing filter are summed up:
 The induced voltage V<sub>i</sub> = k&phi; &omega; can be calculated from measured speed and acts like a disturbance. 
 Therefore V<sub>i</sub> should be used as a feed-forward for the current controller. 
 Furthermore, the voltage that can be applied to the drive is limited. 
-Therefore we use a <br><a href=\"modelica://DriveControl.Blocks.LimPI\">limited PI controller with feed-forward and anti-windup</a>.
+Therefore we use a <a href=\"modelica://DriveControl.Blocks.Continuous.LimitedPI\">limited PI controller with feed-forward and anti-windup</a>.
 </p>
 <p>
-The example <a href=\"modelica://DriveControl.Examples.CurrentControlled\">CurrentControlled</a> 
+The example <a href=\"modelica://DriveControl.Examples.Continuous.CurrentControlled\">CurrentControlled</a> 
 applies a reference torque step to the torque controlled drive at stand still, the load torque is linearly dependent on speed. 
 </p>
 <p>

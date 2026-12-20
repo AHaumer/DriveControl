@@ -1,7 +1,5 @@
-CurrentController
-SpeedController
-PositionController
-LimPI
-SlewRateLimiter
-P2p
-SpeedDependentTorque
+Continuous
+Discrete
+KinematicP2P
+GenericSpeedController
+FieldWeakening

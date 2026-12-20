@@ -1,10 +1,5 @@
 within DriveControl;
-package DataRecords "Collection of data records"
-  extends DriveControl.Icons.Recordpackage;
+package DataRecords "Parameter data sets"
+  extends Modelica.Icons.RecordsPackage;
 
-annotation (preferredView="info", Documentation(info="<html>
-<p>
-Collection of data records.
-</p>
-</html>"));
 end DataRecords;

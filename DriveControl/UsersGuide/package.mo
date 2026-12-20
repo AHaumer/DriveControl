@@ -28,10 +28,5 @@ Parameters are collected and computed in a <a href=\"modelica://DriveControl.Dat
 To try another drive i.e. another set of parameters, just replace the <i>data</i> record instance in the example by another data record. <br>
 <b>Note:</b> The controller parameters are calculated in the data record, and therfore updated automatcally.
 </p>
-<p>
-To avoid lots of signal connections between the controllers, a <a href=\"modelica://DriveControl.Interfaces.DriveBus\">drive bus</a> is used. 
-This is an expandable connector. One signal may be written only by one source, by can be read by any component. 
-Signals not accessed in a model are removed from the bus. 
-</p>
 </html>"));
 end UsersGuide;

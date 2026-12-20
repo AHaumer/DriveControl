@@ -22,7 +22,7 @@ The <b>inverter</b> applies the reference voltage to the machine, but normally w
 The inverter's dead time is approximated by a first order block with time constant = dead time <b>T<sub>d</sub></b>.
 </p>
 <p>
-The example <a href=\"modelica://DriveControl.Examples.VoltageSupplied\">VoltageSupplied</a>
+The example <a href=\"modelica://DriveControl.Examples.Continuous.VoltageSupplied\">VoltageSupplied</a>
 applies a step voltage to the machine at stand still, the load torque is linearly dependent on speed. 
 </p>
 <p>
