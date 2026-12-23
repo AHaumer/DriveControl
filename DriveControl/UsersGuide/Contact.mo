@@ -4,12 +4,8 @@ class Contact "Contact"
 
   annotation (Documentation(info="<html>
 <p>
-This library is maintained by Prof. Anton Haumer.
+This library is maintained by Prof. Anton Haumer. 
+email: <a HREF=\"mailto:anton.haumer@oth-regensburg.de\">anton.haumer@oth-regensburg.de</a>
 </p>
-<table border=\"0\" cellspacing=\"0\" cellpadding=\"2\">
-<tr><td><a href=\"https://www.oth-regensburg.de/en/faculties/electrical-engineering-and-information-technology.html\">
-        <img src=\"modelica://DriveControl/Resources/Images/OTH_EI.png\" align=\"middle\"></a></td>
-    <td>email: <a HREF=\"mailto:anton.haumer@oth-regensburg.de\">anton.haumer@oth-regensburg.de</a></td></tr>
-</table>
 </html>"));
 end Contact;
