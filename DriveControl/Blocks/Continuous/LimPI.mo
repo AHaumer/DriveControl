@@ -1,14 +1,14 @@
 within DriveControl.Blocks.Continuous;
-block LimitedPI "Limited PI-controller with anti-windup and feed-forward"
+block LimPI "Limited PI-controller with anti-windup and feed-forward"
   extends Modelica.Blocks.Interfaces.SISO;
-  extends BaseClasses.PartialLimitedPI;
+  extends BaseClasses.PartialLimPI;
   import DriveControl.Types.AntiWindup;
   import Modelica.Blocks.Types.Init;
   output Real controlError = u - u_m "Control error (set point - measurement)";
   Modelica.Blocks.Math.Feedback feedback annotation (
     Placement(transformation(extent = {{-10, -10}, {10, 10}}, origin={-80,0})));
   Modelica.Blocks.Math.Add addAntiWindup(k1 = 1, k2=if antiWindup == AntiWindup.BackCalc
-          then
+            then
               -kBC/kp else 0)                               annotation (
     Placement(transformation(extent={{-60,-30},{-40,-10}})));
   Integrator                            integrator(
@@ -109,4 +109,4 @@ To avoid this <strong>WindUp</strong> - effect, an <strong>Anti-WindUp</strong> 
 The difference between unlimited and limited output is fed back to the integrator's input.
 </p>
 </html>"));
-end LimitedPI;
+end LimPI;

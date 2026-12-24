@@ -19,7 +19,7 @@ model PositionControlled "Position controlled DCPM"
     Placement(transformation(extent = {{50, -10}, {70, 10}})));
   Modelica.Mechanics.Rotational.Sources.TorqueStep loadTorque(stepTorque = -driveData.tauNominal, offsetTorque = 0, startTime = 0.7) annotation (
     Placement(transformation(extent = {{100, -10}, {80, 10}})));
-  DriveControl.Blocks.Discrete.LimitedPI currentController(
+  Blocks.Discrete.LimitedPI          currentController(
     samplePeriod=driveData.TS,
     startTime=0.001*driveData.TS,
     kp=driveData.kpI,
@@ -32,7 +32,7 @@ model PositionControlled "Position controlled DCPM"
     annotation (Placement(transformation(extent={{-20,20},{0,40}})));
   Modelica.Blocks.Math.Gain tau2i(k = 1/driveData.kPhi) annotation (
     Placement(transformation(extent = {{-50, 20}, {-30, 40}})));
-  DriveControl.Blocks.Discrete.LimitedPI speedController(
+  Blocks.Discrete.LimitedPI          speedController(
     samplePeriod=driveData.TS,
     startTime=0.001*driveData.TS,
     kp=driveData.kpw,
@@ -46,7 +46,7 @@ model PositionControlled "Position controlled DCPM"
     Rising=driveData.aMax,
     Falling=-driveData.aMax)
     annotation (Placement(transformation(extent={{-110,20},{-90,40}})));
-  DriveControl.Blocks.Discrete.LimitedPI positionController(
+  Blocks.Discrete.LimitedPI          positionController(
     samplePeriod=driveData.TS,
     startTime=0.001*driveData.TS,
     kp=driveData.kpP,

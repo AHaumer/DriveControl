@@ -27,7 +27,7 @@ block GenericSpeedController "Speed controller for GenericDrive"
         origin={0,-120})));
   Continuous.SlewRateLimiter          slewRateLimiter(limitation=DriveControl.Types.Limitation.Symmetric)
     annotation (Placement(transformation(extent={{-60,-10},{-40,10}})));
-  Continuous.LimitedPI          limitedPI(
+  Continuous.LimPI limitedPI(
     kp=driveData.kpw,
     eps=eps,
     kBC=kBC,

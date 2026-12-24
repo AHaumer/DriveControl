@@ -19,7 +19,7 @@ model PositionControlled "Position controlled DCPM"
     Placement(transformation(extent = {{50, -10}, {70, 10}})));
   Modelica.Mechanics.Rotational.Sources.TorqueStep loadTorque(stepTorque = -driveData.tauNominal, offsetTorque = 0, startTime = 0.7) annotation (
     Placement(transformation(extent = {{100, -10}, {80, 10}})));
-  DriveControl.Blocks.Continuous.LimitedPI currentController(
+  DriveControl.Blocks.Continuous.LimPI currentController(
     kp=driveData.kpI,
     Ti=driveData.TiI,
     feedForward=DriveControl.Types.FeedForward.Constant,
@@ -30,7 +30,7 @@ model PositionControlled "Position controlled DCPM"
     annotation (Placement(transformation(extent={{-20,20},{0,40}})));
   Modelica.Blocks.Math.Gain tau2i(k = 1/driveData.kPhi) annotation (
     Placement(transformation(extent = {{-50, 20}, {-30, 40}})));
-  DriveControl.Blocks.Continuous.LimitedPI speedController(
+  DriveControl.Blocks.Continuous.LimPI speedController(
     kp=driveData.kpw,
     Ti=driveData.Tiw,
     yMax=driveData.tauMax,
@@ -39,7 +39,7 @@ model PositionControlled "Position controlled DCPM"
   DriveControl.Blocks.Continuous.SlewRateLimiter slewRateLimiter(Rising=
         driveData.aMax, Falling=-driveData.aMax)
     annotation (Placement(transformation(extent={{-110,20},{-90,40}})));
-  DriveControl.Blocks.Continuous.LimitedPI positionController(
+  DriveControl.Blocks.Continuous.LimPI positionController(
     kp=driveData.kpP,
     useI=false,
     feedForward=DriveControl.Types.FeedForward.Constant,

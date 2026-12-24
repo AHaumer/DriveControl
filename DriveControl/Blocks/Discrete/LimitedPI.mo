@@ -1,17 +1,16 @@
 within DriveControl.Blocks.Discrete;
-block LimitedPI "Discrete limited PI-controller with anti-windup and optonal feed-forward"
-  extends Modelica.Blocks.Interfaces.DiscreteSISO;
+block LimitedPI  "Discrete limited PI-controller with anti-windup and optonal feed-forward"
   extends BaseClasses.PartialLimitedPI;
+  extends Modelica.Blocks.Interfaces.DiscreteBlock;
   import DriveControl.Types.AntiWindup;
   import Modelica.Blocks.Types.Init;
-  discrete Real controlError "Control error (set point - measurement)";
 protected
   discrete Real preView;
   discrete Real cropped(start = 0);
   discrete Real integralPart(start = 0);
 initial equation
   if initType == Init.SteadyState then
-    controlError = 0;
+    e = 0;
   elseif initType == Init.InitialState then
     integralPart = x_start;
   elseif initType == Init.InitialOutput then
@@ -19,24 +18,31 @@ initial equation
   end if;
 algorithm
   when {sampleTrigger, initial()} then
-    controlError := u - u_m;
     if useI then
       //preview output with explicit Euler without influence of limitation
-      preView := kp*(controlError + pre(integralPart) + controlError*samplePeriod/Ti) + kFFInt*compInt;
+      preView := kp*(e + pre(integralPart) + e*samplePeriod/Ti) + kFFInt*compInt;
       cropped := preView - min(max(preView, y_MinInt), y_MaxInt);
       //explicit Euler with influence of previewed limitation
       integralPart := pre(integralPart) +
         (if antiWindup==AntiWindup.BackCalc or cropped<=0 then
-        (controlError - cropped*kBC/kp)*samplePeriod/Ti else 0);
+        (e - cropped*kBC/kp)*samplePeriod/Ti else 0);
     else
       preView := 0;
       cropped := 0;
       integralPart := 0;
     end if;
-    y := min(max((kp*(controlError + integralPart) + kFFInt*compInt), y_MinInt), y_MaxInt);
+    y := min(max((kp*(e + integralPart) + kFFInt*compInt), y_MinInt), y_MaxInt);
   end when;
   annotation (
-    Icon(coordinateSystem(preserveAspectRatio = false)),
+    Icon(coordinateSystem(preserveAspectRatio = false), graphics={
+      Polygon(points = {{-80, 90}, {-88, 68}, {-72, 68}, {-80, 90}}, lineColor = {192, 192, 192}, fillColor = {192, 192, 192}, fillPattern = FillPattern.Solid),
+      Polygon(points = {{90, -80}, {68, -72}, {68, -88}, {90, -80}}, lineColor = {192, 192, 192}, fillColor = {192, 192, 192}, fillPattern = FillPattern.Solid),
+      Line(points = {{-80, 78}, {-80, -90}}, color = {192, 192, 192}),
+      Line(points = {{-90, -80}, {82, -80}}, color = {192, 192, 192}),
+      Line(visible = useI, points={{-80,-80},{-80,-20},{40,65},{60,65}}, color = {0, 0, 127}),
+      Text(extent = {{0, 6}, {60, -56}}, textColor = {192, 192, 192}, textString = "PI", visible = useI),
+      Line(visible = not useI, points = {{-80, -80}, {-80, 24}, {56, 24}}, color = {0, 0, 127}),
+      Text(extent = {{0, 6}, {60, -56}}, textColor = {192, 192, 192}, textString = "P", visible = not useI)}),
     Documentation(info = "<html>
 <p>
 Discrete Proportional - Integral - controller with optional feed-forward and limitation at the output.

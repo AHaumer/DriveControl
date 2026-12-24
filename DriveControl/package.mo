@@ -6,7 +6,7 @@ package DriveControl "Library to demonstrate control of electrical drives"
   import Modelica.Constants.pi;
 
   annotation (uses(Modelica(version="4.1.0")),
-    version="3.0.0", versionDate="2026-12-20",
+    version="3.1.0", versionDate="2026-12-xx",
     preferredView="info", Documentation(info="<html>
 <p>
 This library demonstrates the <b>control of electric drives</b>.<br> 

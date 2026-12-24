@@ -18,7 +18,7 @@ model CurrentControlled "Current controlled DCPM"
     Placement(transformation(extent = {{50, -10}, {70, 10}})));
   Modelica.Mechanics.Rotational.Sources.LinearSpeedDependentTorque loadTorque(tau_nominal = -driveData.tauNominal, TorqueDirection = false, w_nominal = driveData.wNominal) annotation (
     Placement(transformation(extent = {{100, -10}, {80, 10}})));
-  DriveControl.Blocks.Continuous.LimitedPI currentController(
+  DriveControl.Blocks.Continuous.LimPI currentController(
     kp=driveData.kpI,
     Ti=driveData.TiI,
     feedForward=DriveControl.Types.FeedForward.Constant,
