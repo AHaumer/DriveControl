@@ -15,7 +15,6 @@ held at the <a href=\"https://2017.international.conference.modelica.org/\">12<s
 and has been improved a lot since the Conference.
 </p>
 </html>"),
-    conversion(noneFromVersion="4.0.0"),
     Icon(graphics={
         Rectangle(
           extent={{-50,60},{-70,-60}},
