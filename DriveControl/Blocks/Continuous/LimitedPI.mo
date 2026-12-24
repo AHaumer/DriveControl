@@ -4,7 +4,6 @@ block LimitedPI
   extends BaseClasses.PartialLimitedPI;
   import DriveControl.Types.AntiWindup;
   import Modelica.Blocks.Types.Init;
-  output Boolean holdInt=(cropped>0 and e>0) or (cropped<0 and e<0) "hold Integrator";
 protected
   Real preView "preview output without limitation";
   Real cropped(start = 0) "targeted output - limited output";
@@ -16,15 +15,17 @@ initial equation
     elseif initType == Init.InitialState then
       integralPart = x_start;
     elseif initType == Init.InitialOutput then
-      y = min(max(y_start, y_MinInt), y_MaxInt);
+      integralPart = (min(max(y_start, y_MinInt), y_MaxInt) - kFFInt*compInt)/kp - (u - u_m);
     end if;
   end if;
 equation
+  assert(y_MaxInt>y_MinInt, "Limits are erroneous");
   e = u - u_m;
   if useI then
     preView = kp*(e + integralPart) + kFFInt*compInt;
-    y = smooth(0, min(max(preView, y_MinInt), y_MaxInt));
+    y = min(max(preView, y_MinInt), y_MaxInt);
     cropped = preView - y;
+    holdInt =(preView>y_MaxInt and e>0) or (preView<y_MinInt and e<0);
     if antiWindup==AntiWindup.BackCalc then
       der(integralPart) = (e - cropped*kBC/kp)/Ti;
     else//antiWindup==AntiWindup.Clamped
@@ -34,6 +35,7 @@ equation
     preView = kp*e + kFFInt*compInt;
     y = min(max(preView, y_MinInt), y_MaxInt);
     cropped = preView - y;
+    holdInt = false;
     integralPart = 0;
   end if;
   annotation (

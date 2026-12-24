@@ -4,7 +4,6 @@ block LimitedPI  "Discrete limited PI-controller with anti-windup and optional f
   extends Modelica.Blocks.Interfaces.DiscreteBlock;
   import DriveControl.Types.AntiWindup;
   import Modelica.Blocks.Types.Init;
-  output Boolean holdInt "hold Integrator";
 protected
   discrete Real preView "preview output without limitation";
   discrete Real cropped(start = 0) "targeted output - limited output";
@@ -16,17 +15,20 @@ initial equation
     elseif initType == Init.InitialState then
       integralPart = x_start;
     elseif initType == Init.InitialOutput then
-      y = min(max(y_start, y_MinInt), y_MaxInt);
+      integralPart = (min(max(y_start, y_MinInt), y_MaxInt) - kFFInt*compInt)/kp - (u - u_m);
     end if;
   end if;
+equation
+  assert(not useI or Ti>samplePeriod, "samplePeriod larger than integral time constant");
+  assert(y_MaxInt>y_MinInt, "Limits are erroneous");
 algorithm
-  when sampleTrigger then
+  when {sampleTrigger, initial()} then
     e :=u - u_m;
     if useI then
       //preview output with explicit Euler without influence of limitation
       preView := kp*(e + pre(integralPart) + e*samplePeriod/Ti) + kFFInt*compInt;
       cropped := preView - min(max(preView, y_MinInt), y_MaxInt);
-      holdInt :=(cropped>0 and e>0) or (cropped<0 and e<0);
+      holdInt :=(preView>y_MaxInt and e>0) or (preView<y_MinInt and e<0);
       //explicit Euler with influence of previewed limitation
       if antiWindup==AntiWindup.BackCalc then
         integralPart := pre(integralPart) + (e - cropped*kBC/kp)*samplePeriod/Ti;
@@ -38,7 +40,7 @@ algorithm
       preView := kp*e + kFFInt*compInt;
       cropped := preView - min(max(preView, y_MinInt), y_MaxInt);
       holdInt := false;
-      integralPart := 0;
+      integralPart :=0;
     end if;
     y := min(max((kp*(e + integralPart) + kFFInt*compInt), y_MinInt), y_MaxInt);
   end when;

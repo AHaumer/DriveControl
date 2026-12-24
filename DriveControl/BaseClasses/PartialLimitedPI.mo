@@ -62,6 +62,7 @@ protected
   Real kFFInt "Feed-forward factor";
   Real y_MaxInt "Upper limit of output";
   Real y_MinInt "Lower limit of output";
+  Boolean holdInt "hold Integrator";
 equation
   if feedForward==FeedForward.None then
     compInt = 0;
