@@ -8,7 +8,8 @@ block LimitedPI "Limited PI-controller with anti-windup and feed-forward"
   Modelica.Blocks.Math.Feedback feedback annotation (
     Placement(transformation(extent = {{-10, -10}, {10, 10}}, origin={-80,0})));
   Modelica.Blocks.Math.Add addAntiWindup(k1 = 1, k2=if antiWindup == AntiWindup.BackCalc
-         then -kBC/kp else 0)                               annotation (
+          then
+              -kBC/kp else 0)                               annotation (
     Placement(transformation(extent={{-60,-30},{-40,-10}})));
   Integrator                            integrator(
     Ti=Ti,
@@ -28,7 +29,12 @@ block LimitedPI "Limited PI-controller with anti-windup and feed-forward"
         rotation=90)));
   Modelica.Blocks.Math.Abs abs1
     annotation (Placement(transformation(extent={{28,-60},{12,-44}})));
-  Modelica.Blocks.Logical.GreaterThreshold greaterThreshold(threshold=eps)
+  Modelica.Blocks.Logical.Hysteresis       hysteresis(uLow=eps, uHigh=10*eps)
+    annotation (Placement(transformation(extent={{-40,-60},{-56,-44}})));
+  Modelica.Blocks.Continuous.FirstOrder firstOrder(
+    k=1,
+    T=0.2*Ti,
+    initType=Modelica.Blocks.Types.Init.SteadyState)
     annotation (Placement(transformation(extent={{-12,-60},{-28,-44}})));
 protected
   Modelica.Blocks.Sources.Constant zeroI(k = 0) if not useI annotation (
@@ -79,10 +85,12 @@ equation
     annotation (Line(points={{0,-57.2},{0,-8},{8,-8}}, color={0,0,127}));
   connect(addSat.y, abs1.u)
     annotation (Line(points={{40,-29},{40,-52},{29.6,-52}}, color={0,0,127}));
-  connect(abs1.y, greaterThreshold.u)
+  connect(hysteresis.y, integrator.hold) annotation (Line(points={{-56.8,-52},{
+          -66,-52},{-66,-40},{-14,-40},{-14,-32}}, color={255,0,255}));
+  connect(abs1.y, firstOrder.u)
     annotation (Line(points={{11.2,-52},{-10.4,-52}}, color={0,0,127}));
-  connect(greaterThreshold.y, integrator.hold) annotation (Line(points={{-28.8,-52},
-          {-36,-52},{-36,-40},{-14,-40},{-14,-32}}, color={255,0,255}));
+  connect(firstOrder.y, hysteresis.u)
+    annotation (Line(points={{-28.8,-52},{-38.4,-52}}, color={0,0,127}));
   annotation (
     Icon(coordinateSystem(preserveAspectRatio = false)),
     Documentation(info = "<html>
