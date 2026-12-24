@@ -48,7 +48,12 @@ equation
     y = pre(y) + max(fallingI*samplePeriod, min(risingI*samplePeriod, u - pre(y)));
   end when;
   annotation (
-    Icon(graphics={  Line(points = {{-90, 0}, {68, 0}}, color = {192, 192, 192}), Line(points = {{0, -90}, {0, 68}}, color = {192, 192, 192}), Polygon(points = {{0, 90}, {-8, 68}, {8, 68}, {0, 90}}, lineColor = {192, 192, 192}, fillColor = {192, 192, 192}, fillPattern = FillPattern.Solid), Polygon(points = {{90, 0}, {68, -8}, {68, 8}, {90, 0}}, lineColor = {192, 192, 192}, fillColor = {192, 192, 192}, fillPattern = FillPattern.Solid), Line(points = {{-50, -70}, {50, 70}})}),
+    Icon(graphics={Line(points = {{-90, 0}, {68, 0}}, color={175,175,175}),
+      Line(points = {{0, -90}, {0, 68}}, color={175,175,175}),
+      Polygon(points = {{0, 90}, {-8, 68}, {8, 68}, {0, 90}},
+        lineColor={175,175,175}, fillColor={175,175,175}, fillPattern=FillPattern.Solid),
+      Polygon(points = {{90, 0}, {68, -8}, {68, 8}, {90, 0}},
+        lineColor={175,175,175}, fillColor={175,175,175}, fillPattern=FillPattern.Solid),                                                                                                                                                                                                        Line(points = {{-50, -70}, {50, 70}})}),
     Documentation(info = "<html>
 <p>The <code>SlewRateLimiter</code> block limits the slew rate of its input signal in the range of <code>[Falling, Rising]</code>.</p>
 <p>To ensure this for arbitrary inputs and in order to produce a differential output, the input is numerically differentiated

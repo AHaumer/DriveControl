@@ -57,17 +57,17 @@ equation
     der(y) = smooth(0, if val<fallingI then fallingI else if val>risingI then risingI else val);
   end if;
   annotation (Icon(graphics={
-    Line(points={{-90,0},{68,0}}, color={192,192,192}),
-    Line(points={{0,-90},{0,68}}, color={192,192,192}),
+    Line(points={{-90,0},{68,0}}, color={175,175,175}),
+    Line(points={{0,-90},{0,68}}, color={175,175,175}),
     Polygon(
       points={{0,90},{-8,68},{8,68},{0,90}},
-      lineColor={192,192,192},
-      fillColor={192,192,192},
+      lineColor={175,175,175},
+      fillColor={175,175,175},
       fillPattern=FillPattern.Solid),
     Polygon(
       points={{90,0},{68,-8},{68,8},{90,0}},
-      lineColor={192,192,192},
-      fillColor={192,192,192},
+      lineColor={175,175,175},
+      fillColor={175,175,175},
       fillPattern=FillPattern.Solid),
     Line(
       points={{50,70},{-50,-70}},

@@ -55,45 +55,22 @@ This is discussed in the description of package
 If the <em>hold</em> port is enabled, then the output input to the integrator is set to 0.
 </p>
 </html>"),
-         Icon(coordinateSystem(
-          preserveAspectRatio=true,
-          extent={{-100.0,-100.0},{100.0,100.0}}),
-        graphics={
-          Line(
-            points={{-80.0,78.0},{-80.0,-90.0}},
-            color={192,192,192}),
-          Polygon(
-            lineColor={192,192,192},
-            fillColor={192,192,192},
+         Icon(coordinateSystem(preserveAspectRatio=true),
+        graphics={Line(points={{-80.0,78.0},{-80.0,-90.0}}, color={175,175,175}),
+          Polygon(lineColor={175,175,175}, fillColor={175,175,175},
             fillPattern=FillPattern.Solid,
             points={{-80.0,90.0},{-88.0,68.0},{-72.0,68.0},{-80.0,90.0}}),
-          Line(
-            points={{-90.0,-80.0},{82.0,-80.0}},
-            color={192,192,192}),
-          Polygon(
-            lineColor={192,192,192},
-            fillColor={192,192,192},
+          Line(points={{-90.0,-80.0},{82.0,-80.0}}, color={175,175,175}),
+          Polygon(lineColor={192,192,192}, fillColor={175,175,175},
             fillPattern=FillPattern.Solid,
             points={{90.0,-80.0},{68.0,-72.0},{68.0,-88.0},{90.0,-80.0}}),
-          Text(
-            textColor={192,192,192},
-            extent={{0.0,-70.0},{60.0,-10.0}},
+          Text(textColor={175,175,175}, extent={{0.0,-70.0},{60.0,-10.0}},
             textString="I"),
-          Text(
-            extent={{-140,-140},{60,-100}},
-          textString="Ti=%Ti",
-          textColor={0,0,0}),
-          Line(
-            points={{-80,-80},{80,80}},
-            color={0,0,127}),
-          Line(
-            visible=use_hold,
-            points={{60,-100},{60,-80}},
-            color={255,0,255},
-            pattern=LinePattern.Dot),
-          Text(
-            visible=use_hold,
-            extent={{-22,-76},{100,-100}},
-          textString="hold",
-          textColor={0,0,0})}));
+          Text(textColor={0,0,0}, extent={{-140,-140},{60,-100}},
+            textString="Ti=%Ti"),
+          Line(points={{-80,-80},{80,80}}, color={0,0,127}),
+          Line(visible=use_hold, points={{60,-100},{60,-80}},
+            color={255,0,255},pattern=LinePattern.Dot),
+          Text(visible=use_hold, extent={{-22,-76},{100,-100}},
+            textColor={0,0,0}, textString="hold")}));
 end Integrator;

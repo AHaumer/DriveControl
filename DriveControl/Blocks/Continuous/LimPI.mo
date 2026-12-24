@@ -8,7 +8,7 @@ block LimPI "Limited PI-controller with anti-windup and feed-forward"
   Modelica.Blocks.Math.Feedback feedback annotation (
     Placement(transformation(extent = {{-10, -10}, {10, 10}}, origin={-80,0})));
   Modelica.Blocks.Math.Add addAntiWindup(k1 = 1, k2=if antiWindup == AntiWindup.BackCalc
-            then
+             then
               -kBC/kp else 0)                               annotation (
     Placement(transformation(extent={{-60,-30},{-40,-10}})));
   Integrator                            integrator(
