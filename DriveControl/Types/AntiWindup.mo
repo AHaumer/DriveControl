@@ -1,5 +1,5 @@
 within DriveControl.Types;
 type AntiWindup = enumeration(
-  Clamped  "Hard stop of integrator",
+  Clamped  "Dynamic clamping of integrator",
   BackCalc "back calculation")
   "Enumeration defining the type of Anti-Windup";

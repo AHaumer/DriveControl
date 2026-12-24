@@ -1,38 +1,41 @@
 within DriveControl.Blocks.Continuous;
 block LimitedPI
-  "Continuous limited PI-controller with anti-windup and optonal feed-forward"
+  "Continuous limited PI-controller with anti-windup and optional feed-forward"
   extends BaseClasses.PartialLimitedPI;
   import DriveControl.Types.AntiWindup;
   import Modelica.Blocks.Types.Init;
+  output Boolean holdInt=(cropped>0 and e>0) or (cropped<0 and e<0) "hold Integrator";
 protected
-  Real preView;
-  Real cropped(start = 0);
-  Real integralPart(start = 0);
+  Real preView "preview output without limitation";
+  Real cropped(start = 0) "targeted output - limited output";
+  Real integralPart(start = 0) "integrator state";
 initial equation
-  if initType == Init.SteadyState then
-    e = 0;
-  elseif initType == Init.InitialState then
-    integralPart = x_start;
-  elseif initType == Init.InitialOutput then
-    y = y_start;
+  if useI then
+    if initType == Init.SteadyState then
+      der(integralPart) = 0;
+    elseif initType == Init.InitialState then
+      integralPart = x_start;
+    elseif initType == Init.InitialOutput then
+      y = min(max(y_start, y_MinInt), y_MaxInt);
+    end if;
   end if;
 equation
+  e = u - u_m;
   if useI then
-/*  
-      //preview output with explicit Euler without influence of limitation
-      preView := kp*(e + pre(integralPart) + e*samplePeriod/Ti) + kFFInt*compInt;
-      cropped := preView - min(max(preView, y_MinInt), y_MaxInt);
-      //explicit Euler with influence of previewed limitation
-      integralPart := pre(integralPart) +
-        (if antiWindup==AntiWindup.BackCalc or cropped<=0 then 
-        (e - cropped*kBC/kp)*samplePeriod/Ti else 0);
-*/
+    preView = kp*(e + integralPart) + kFFInt*compInt;
+    y = smooth(0, min(max(preView, y_MinInt), y_MaxInt));
+    cropped = preView - y;
+    if antiWindup==AntiWindup.BackCalc then
+      der(integralPart) = (e - cropped*kBC/kp)/Ti;
+    else//antiWindup==AntiWindup.Clamped
+      der(integralPart) = (if holdInt then 0 else e/Ti);
+    end if;
   else
-    preView = 0;
-    cropped = 0;
+    preView = kp*e + kFFInt*compInt;
+    y = min(max(preView, y_MinInt), y_MaxInt);
+    cropped = preView - y;
     integralPart = 0;
   end if;
-    y = min(max((kp*(e + integralPart) + kFFInt*compInt), y_MinInt), y_MaxInt);
   annotation (
     Icon(coordinateSystem(preserveAspectRatio = false), graphics={
       Polygon(points = {{-80, 90}, {-88, 68}, {-72, 68}, {-80, 90}}, lineColor={175,175,175}, fillColor={175,175,175}, fillPattern=FillPattern.Solid),

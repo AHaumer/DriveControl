@@ -5,11 +5,12 @@ partial block PartialLimitedPI "Base Limited PI-controller"
   import DriveControl.Types.AntiWindup;
   import Modelica.Blocks.Types.Init;
   import Modelica.Constants.inf;
+  import Modelica.Constants.eps;
   extends Modelica.Blocks.Interfaces.SISO;
   Modelica.Blocks.Interfaces.RealInput u_m "Connector of measured signal"
     annotation (Placement(transformation(extent = {{-20, -20}, {20, 20}}, rotation = 90, origin = {-60, -120})));
-  output Real e = u - u_m "Control error";
-  parameter Real kp(unit = "1") = 1 "Gain";
+  output Real e "Control error";
+  parameter Real kp(unit = "1", final min=eps) = 1 "Gain";
   parameter Boolean useI = true "PI else P"
     annotation (Evaluate = true);
   parameter Modelica.Units.SI.Time Ti(min = Modelica.Constants.small) = 1
@@ -27,23 +28,21 @@ partial block PartialLimitedPI "Base Limited PI-controller"
     annotation (Dialog(tab="Advanced", group = "Limitation", enable = limitation==Limitation.Constant));
   parameter AntiWindup antiWindup=AntiWindup.BackCalc "Type of Anti-Windup"
     annotation (Dialog(tab="Advanced", group="Anti-Windup", enable=useI));
-  parameter Real eps=1e-6 "Epsilon for integrator hold (anti-windup)"
-    annotation(Dialog(tab="Advanced", group="Anti-Windup", enable=useI and  antiWindup==AntiWindup.Clamped));
-  parameter Real kBC(final min=100*Modelica.Constants.eps)=1 "Factor for back-calculation"
+  parameter Real kBC(final min=eps)=1 "Factor for back-calculation"
     annotation(Dialog(tab="Advanced", group="Anti-Windup", enable=useI and antiWindup==AntiWindup.BackCalc));
-  parameter Modelica.Blocks.Types.Init initType = Modelica.Blocks.Types.Init.SteadyState
+  parameter Init initType = Init.SteadyState
     "Type of initialization (1: no init, 2: steady state, 3: initial state, 4: initial output)"
-    annotation (Evaluate = true, Dialog(group = "Initialization"));
+    annotation (Evaluate = true, Dialog(group = "Initialization", enable=useI));
   parameter Real x_start = 0 "Initial or guess value of state"
-    annotation (Dialog(group = "Initialization"));
+    annotation (Dialog(group = "Initialization", enable=useI and initType == Init.InitialState));
   parameter Real y_start = 0 "Initial value of output"
-    annotation (Dialog(enable = initType == Init.SteadyState or initType == Init.InitialOutput, group = "Initialization"));
+    annotation (Dialog(group = "Initialization", enable = useI and initType == Init.InitialOutput));
   Modelica.Blocks.Interfaces.RealInput compensation=compInt
     if feedForward<>FeedForward.None "Connector of compensation signal"
     annotation (
     Placement(transformation(extent = {{-20, -20}, {20, 20}}, rotation = 90, origin = {0, -120}), iconTransformation(extent = {{-20, -20}, {20, 20}}, rotation = 90, origin = {0, -120})));
   Modelica.Blocks.Interfaces.RealInput kFF=kFFInt
-    if feedForward==FeedForward.Variable  "Connector of feed-forward factor"
+    if feedForward==FeedForward.Variable "Connector of feed-forward factor"
     annotation (Placement(transformation(
         extent={{-20,-20},{20,20}},
         rotation=90,

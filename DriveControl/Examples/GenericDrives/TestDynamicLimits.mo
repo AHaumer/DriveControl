@@ -1,8 +1,8 @@
 within DriveControl.Examples.GenericDrives;
-model Test "Test the speed controlled GenericDrive"
+model TestDynamicLimits "Test the speed controlled GenericDrive"
   extends Modelica.Icons.Example;
   parameter DriveControl.DataRecords.GenericDriveData driveData(Jr=0.01, JL=
-        0.0001)
+        0.01)
     annotation (Placement(transformation(extent={{-10,60},{10,80}})));
   DriveControl.Machines.GenericDrive drive(
     driveData=driveData,
@@ -17,8 +17,7 @@ model Test "Test the speed controlled GenericDrive"
     period=1,
     nperiod=1,                                             startTime=0.1)
     annotation (Placement(transformation(extent={{-60,20},{-40,40}})));
-  Blocks.GenericSpeedController speedController(driveData=driveData,
-    antiWindup=DriveControl.Types.AntiWindup.Clamped,                initType=
+  Blocks.GenericSpeedController speedController(driveData=driveData, initType=
         Modelica.Blocks.Types.Init.InitialOutput)
     annotation (Placement(transformation(extent={{-30,20},{-10,40}})));
   Modelica.Electrical.Machines.Utilities.Coupling
@@ -41,5 +40,11 @@ equation
       Interval=0.0001,
       Tolerance=1e-06),
     Documentation(info="<html>
+<p>
+The drive has an unrealistic small inertia and is loaded with a small load inertia but no load torque.
+The speed controller is commanded to reach 1.5-times base speed, thus going to the field weakening region, 
+then down to stand-still. Therefore the limits of the speed controller's output change dynamically rather fast.
+This is used to check whether the anti-windup measures work as expected.
+</p>
 </html>"));
-end Test;
+end TestDynamicLimits;

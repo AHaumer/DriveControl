@@ -1,6 +1,6 @@
 within DriveControl.Machines;
 model Dcpm "Permanent magnet excited DC-machine"
-  extends Modelica.Electrical.Machines.Icons.Machine;
+  extends Modelica.Electrical.Machines.Icons.TransientMachine;
   parameter DriveControl.DataRecords.DriveData driveData annotation (
       choicesAllMatching=true, Placement(transformation(extent={{-10,80},{10,
             100}})));
@@ -72,7 +72,116 @@ equation
     Line(points = {{0, -80}, {-10, -80}, {-10, -50}}, color = {0, 0, 0}));
   connect(inertiaS.flange_a, emf.support) annotation (Line(points = {{-10, -30}, {-10, 0}}, color = {0, 0, 0}));
   annotation (
-    Icon(graphics={  Text(extent = {{-150, -110}, {150, -150}}, textString = "%name", textColor = {0, 0, 255})}),
+    Icon(graphics={  Text(extent = {{-150, -110}, {150, -150}}, textString = "%name", textColor = {0, 0, 255}),
+        Ellipse(
+          extent={{-100,20},{-60,-20}},
+          lineColor={135,135,135},
+          startAngle=0,
+          endAngle=30,
+          closure=EllipseClosure.Radial,
+          fillColor={255,255,255},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-100,20},{-60,-20}},
+          lineColor={135,135,135},
+          startAngle=90,
+          endAngle=120,
+          closure=EllipseClosure.Radial,
+          fillColor={135,135,135},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-100,20},{-60,-20}},
+          lineColor={135,135,135},
+          startAngle=30,
+          endAngle=60,
+          closure=EllipseClosure.Radial,
+          fillColor={135,135,135},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-100,20},{-60,-20}},
+          lineColor={135,135,135},
+          startAngle=60,
+          endAngle=90,
+          closure=EllipseClosure.Radial,
+          fillColor={255,255,255},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-100,20},{-60,-20}},
+          lineColor={135,135,135},
+          startAngle=120,
+          endAngle=150,
+          closure=EllipseClosure.Radial,
+          fillColor={255,255,255},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-100,20},{-60,-20}},
+          lineColor={135,135,135},
+          startAngle=150,
+          endAngle=180,
+          closure=EllipseClosure.Radial,
+          fillColor={135,135,135},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-100,20},{-60,-20}},
+          lineColor={135,135,135},
+          startAngle=180,
+          endAngle=210,
+          closure=EllipseClosure.Radial,
+          fillColor={255,255,255},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-100,20},{-60,-20}},
+          lineColor={135,135,135},
+          startAngle=210,
+          endAngle=240,
+          closure=EllipseClosure.Radial,
+          fillColor={135,135,135},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-100,20},{-60,-20}},
+          lineColor={135,135,135},
+          startAngle=240,
+          endAngle=270,
+          closure=EllipseClosure.Radial,
+          fillColor={255,255,255},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-100,20},{-60,-20}},
+          lineColor={135,135,135},
+          startAngle=300,
+          endAngle=330,
+          closure=EllipseClosure.Radial,
+          fillColor={255,255,255},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-100,20},{-60,-20}},
+          lineColor={135,135,135},
+          startAngle=270,
+          endAngle=300,
+          closure=EllipseClosure.Radial,
+          fillColor={135,135,135},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-100,20},{-60,-20}},
+          lineColor={135,135,135},
+          startAngle=330,
+          endAngle=360,
+          closure=EllipseClosure.Radial,
+          fillColor={135,135,135},
+          fillPattern=FillPattern.Solid),
+        Line(points={{-80,-20},{-80,-60},{-100,-60}}, color={135,135,135}),
+        Rectangle(
+          extent={{-15,10},{15,-10}},
+          fillColor={0,255,0},
+          fillPattern=FillPattern.Solid,
+          origin={-30,-15},
+          rotation=90),
+        Rectangle(
+          extent={{-15,10},{15,-10}},
+          fillColor={255,0,0},
+          fillPattern=FillPattern.Solid,
+          origin={-30,15},
+          rotation=90)}),
     Documentation(info = "<html>
 <p>
 The machine model consists of:

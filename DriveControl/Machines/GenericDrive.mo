@@ -204,7 +204,8 @@ equation
           endAngle=360,
           closure=EllipseClosure.Radial,
           fillColor={135,135,135},
-          fillPattern=FillPattern.Solid)}),
+          fillPattern=FillPattern.Solid),
+        Line(points={{-80,-20},{-80,-60},{-100,-60}}, color={135,135,135})}),
                            Documentation(info="<html>
 <p>
 This is a model of a generic drive that behaves like a current controlled drive. 

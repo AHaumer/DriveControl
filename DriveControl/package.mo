@@ -11,7 +11,8 @@ package DriveControl "Library to demonstrate control of electrical drives"
 <p>
 This library demonstrates the <b>control of electric drives</b>.<br> 
 It is a substantially enhanced version used for the <a href=\"modelica://DriveControl/Resources/Documents/DriveControl2p.pdf\">tutorial</a> 
-held at the <a href=\"https://2017.international.conference.modelica.org/\">12<sup>th</sup> Modelica Conference 2017</a> in Prague.
+held at the <a href=\"https://2017.international.conference.modelica.org/\">12<sup>th</sup> Modelica Conference 2017</a> in Prague, 
+and has been improved a lot since the Conference.
 </p>
 </html>"),
     conversion(noneFromVersion="4.0.0"),
