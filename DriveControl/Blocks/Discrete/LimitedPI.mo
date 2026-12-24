@@ -27,7 +27,7 @@ algorithm
       //explicit Euler with influence of previewed limitation
       integralPart := pre(integralPart) +
         (if antiWindup==AntiWindup.BackCalc or cropped<=0 then
-        (controlError - cropped/kp)*samplePeriod/Ti else 0);
+        (controlError - cropped*kBC/kp)*samplePeriod/Ti else 0);
     else
       preView := 0;
       cropped := 0;
