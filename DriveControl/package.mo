@@ -5,7 +5,7 @@ package DriveControl "Library to demonstrate control of electrical drives"
   import Modelica.Units.Conversions.from_rpm;
 
   annotation (uses(Modelica(version="4.1.0")),
-    version="3.1.0", versionDate="2026-12-xx",
+    version="3.1.0", versionDate="2026-12-25",
     preferredView="info", Documentation(info="<html>
 <p>
 This library demonstrates the <b>control of electric drives</b>.<br> 

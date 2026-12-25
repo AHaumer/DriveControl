@@ -4,7 +4,7 @@ extends Modelica.Icons.ReleaseNotes;
 
 annotation (Documentation(info="<html>
 
-<h5>Version 3.1.0, 2026-12-xx</h5>
+<h5>Version 3.1.0, 2026-12-25</h5>
 <ul>
 <li>Re-Design of continuous and discrete LimitedPI</li>
 </ul>

@@ -12,7 +12,7 @@ model Dcpm "Permanent magnet excited DC-machine"
   SI.Torque tauEl = -emf.tau "Electrical torque";
   SI.Torque tauShaft = -flange.tau "Shaft torque";
   SI.Power pShaft = tauShaft*w "Shaft power";
-  Modelica.Blocks.Interfaces.RealOutput w(unit = "rad/s", displayUnit = "1/min", start = 0) "Speed" annotation (
+  Modelica.Blocks.Interfaces.RealOutput w(unit = "rad/s", displayUnit = "rpm", start = 0) "Speed" annotation (
     Placement(transformation(extent = {{-100, -10}, {-120, 10}})));
   Modelica.Blocks.Interfaces.RealOutput pos(unit = "rad", displayUnit = "deg", start = 0) "Position" annotation (
     Placement(transformation(extent = {{-100, -70}, {-120, -50}})));

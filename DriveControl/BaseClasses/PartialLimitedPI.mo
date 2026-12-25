@@ -61,8 +61,6 @@ protected
 equation
   if feedForward==DriveControl.Types.FeedForward.None then
     compInt = 0;
-  end if;
-  if feedForward==DriveControl.Types.FeedForward.None then
     kFFInt = 0;
   elseif feedForward==DriveControl.Types.FeedForward.Constant then
     kFFInt = kComp;

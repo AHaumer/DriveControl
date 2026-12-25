@@ -9,7 +9,7 @@ protected
 initial equation
   if useI then
     if initType == Modelica.Blocks.Types.Init.SteadyState then
-      e = 0;
+      integralPart = 0;
     elseif initType == Modelica.Blocks.Types.Init.InitialState then
       integralPart = x_start;
     elseif initType == Modelica.Blocks.Types.Init.InitialOutput then
