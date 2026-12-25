@@ -23,7 +23,9 @@ model VoltageSupplied "Voltage supplied DCPM"
   Modelica.Blocks.Sources.Step refVoltage(height = driveData.VANominal, offset = 0, startTime = 0.1) annotation (
     Placement(transformation(extent = {{-20, 20}, {0, 40}})));
   Modelica.Mechanics.Rotational.Sources.LinearSpeedDependentTorque loadTorque(
-    tau_nominal=-driveData.tauNominal,                                                                             TorqueDirection = false, w_nominal = driveData.wNominal) annotation (
+    tau_nominal=-driveData.tauNominal,
+    TorqueDirection = false,
+    w_nominal = driveData.wNominal) annotation (
     Placement(transformation(extent = {{100, -10}, {80, 10}})));
 equation
   connect(inverter.nMot, dcpm.pin_n) annotation (

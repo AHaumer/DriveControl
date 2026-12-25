@@ -18,8 +18,7 @@ model TorqueControlled "Test the torque controlled GenericDrive"
     annotation (Placement(transformation(extent={{100,-10},{80,10}})));
   Modelica.Blocks.Sources.Step tauRef(height=driveData.tauNom, startTime=0.1)
     annotation (Placement(transformation(extent={{-60,20},{-40,40}})));
-  Modelica.Electrical.Machines.Utilities.Coupling
-                      coupling
+  Modelica.Electrical.Machines.Utilities.Coupling coupling
     annotation (Placement(transformation(extent={{20,-10},{40,10}})));
 equation
   connect(loadTorque.flange, loadInertia.flange_b)

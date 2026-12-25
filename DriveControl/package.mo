@@ -3,7 +3,6 @@ package DriveControl "Library to demonstrate control of electrical drives"
   extends Modelica.Icons.Package;
   import Modelica.Units.SI;
   import Modelica.Units.Conversions.from_rpm;
-  import Modelica.Constants.pi;
 
   annotation (uses(Modelica(version="4.1.0")),
     version="3.1.0", versionDate="2026-12-xx",

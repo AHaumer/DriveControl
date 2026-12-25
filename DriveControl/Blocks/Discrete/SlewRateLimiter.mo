@@ -2,26 +2,23 @@ within DriveControl.Blocks.Discrete;
 block SlewRateLimiter "Limits the slew rate of a signal"
   extends Modelica.Blocks.Interfaces.DiscreteSISO;
   import Modelica.Constants.small;
-  import Modelica.Blocks.Types.Init;
-  import DriveControl.Types.Limitation;
-  parameter Limitation limitation=Limitation.Constant "Type of slope limits";
+  parameter DriveControl.Types.Limitation limitation=DriveControl.Types.Limitation.Constant "Type of slope limits";
   parameter Real Rising(min = small) = 1 "Maximum rising slew rate [+small..+inf) [1/s]"
-    annotation(Dialog(enable=limitation==Limitation.Constant));
+    annotation(Dialog(enable=limitation==DriveControl.Types.Limitation.Constant));
   parameter Real Falling(max = -small) = -Rising "Maximum falling slew rate (-inf..-small] [1/s]"
-    annotation(Dialog(enable=limitation==Limitation.Constant));
+    annotation(Dialog(enable=limitation==DriveControl.Types.Limitation.Constant));
   parameter Modelica.Blocks.Types.Init initType = Modelica.Blocks.Types.Init.SteadyState "Type of initialization (SteadyState implies y = u)" annotation (
     Evaluate = true,
     Dialog(group = "Initialization"));
-  parameter Real y_start = 0 "Initial or guess value of output (= state)" annotation (
-    Dialog(group = "Initialization"));
-  Modelica.Blocks.Interfaces.RealInput rising=risingI if not limitation==Limitation.Constant
+  parameter Real y_start = 0 "Initial or guess value of output (= state)"
+    annotation (Dialog(group = "Initialization"));
+  Modelica.Blocks.Interfaces.RealInput rising=risingI if not limitation==DriveControl.Types.Limitation.Constant
     annotation (Placement(
         transformation(
         extent={{-20,-20},{20,20}},
         origin={-60,-120},
         rotation=90)));
-  Modelica.Blocks.Interfaces.RealInput falling=fallingI
-    if not limitation==Limitation.Constant and not limitation==Limitation.Symmetric
+  Modelica.Blocks.Interfaces.RealInput falling=fallingI if limitation==DriveControl.Types.Limitation.Variable
     annotation (Placement(
         transformation(
         extent={{-20,-20},{20,20}},
@@ -37,11 +34,11 @@ initial equation
     y = y_start;
   end if;
 equation
-  if limitation==Limitation.Constant then
+  if limitation==DriveControl.Types.Limitation.Constant then
     risingI = Rising;
     fallingI= Falling;
   end if;
-  if limitation==Limitation.Symmetric then
+  if limitation==DriveControl.Types.Limitation.Symmetric then
     fallingI= -risingI;
   end if;
   when sampleTrigger then

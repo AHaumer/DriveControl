@@ -3,7 +3,6 @@ model PowerBalance "Lossless power balance"
   extends Modelica.Electrical.PowerConverters.Interfaces.DCDC.DCtwoPin1;
   extends Modelica.Electrical.PowerConverters.Interfaces.DCDC.DCtwoPin2;
   parameter SI.Time Ti = 1e-6 "Integral time constant of power balance";
-
   Modelica.Electrical.Analog.Sources.SignalCurrent signalCurrent annotation (
     Placement(transformation(extent = {{10, 10}, {-10, -10}}, rotation = 90, origin={-70,20})));
   Modelica.Blocks.Continuous.Integrator integrator(k=1/Ti)   annotation (

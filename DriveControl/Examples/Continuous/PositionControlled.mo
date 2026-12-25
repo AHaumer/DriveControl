@@ -17,9 +17,12 @@ model PositionControlled "Position controlled DCPM"
     annotation (Placement(transformation(extent={{20,-10},{40,10}})));
   Modelica.Mechanics.Rotational.Components.Inertia loadInertia(J = driveData.JL) annotation (
     Placement(transformation(extent = {{50, -10}, {70, 10}})));
-  Modelica.Mechanics.Rotational.Sources.TorqueStep loadTorque(stepTorque = -driveData.tauNominal, offsetTorque = 0, startTime = 0.7) annotation (
+  Modelica.Mechanics.Rotational.Sources.TorqueStep loadTorque(
+    stepTorque = -driveData.tauNominal,
+    offsetTorque = 0,
+    startTime = 0.7) annotation (
     Placement(transformation(extent = {{100, -10}, {80, 10}})));
-  Blocks.Continuous.LimitedPI          currentController(
+  Blocks.Continuous.LimitedPI currentController(
     kp=driveData.kpI,
     Ti=driveData.TiI,
     feedForward=DriveControl.Types.FeedForward.Constant,
@@ -30,16 +33,16 @@ model PositionControlled "Position controlled DCPM"
     annotation (Placement(transformation(extent={{-20,20},{0,40}})));
   Modelica.Blocks.Math.Gain tau2i(k = 1/driveData.kPhi) annotation (
     Placement(transformation(extent = {{-50, 20}, {-30, 40}})));
-  Blocks.Continuous.LimitedPI          speedController(
+  Blocks.Continuous.LimitedPI speedController(
     kp=driveData.kpw,
     Ti=driveData.Tiw,
     yMax=driveData.tauMax,
     initType=Modelica.Blocks.Types.Init.InitialOutput)
     annotation (Placement(transformation(extent={{-80,20},{-60,40}})));
-  DriveControl.Blocks.Continuous.SlewRateLimiter slewRateLimiter(Rising=
-        driveData.aMax, Falling=-driveData.aMax)
+  DriveControl.Blocks.Continuous.SlewRateLimiter slewRateLimiter(
+    Rising=driveData.aMax, Falling=-driveData.aMax)
     annotation (Placement(transformation(extent={{-110,20},{-90,40}})));
-  Blocks.Continuous.LimitedPI          positionController(
+  Blocks.Continuous.LimitedPI positionController(
     kp=driveData.kpP,
     useI=false,
     feedForward=DriveControl.Types.FeedForward.Constant,

@@ -2,40 +2,33 @@ within DriveControl.Blocks.Continuous;
 block LimitedPI
   "Continuous limited PI-controller with anti-windup and optional feed-forward"
   extends BaseClasses.PartialLimitedPI;
-  import DriveControl.Types.AntiWindup;
-  import Modelica.Blocks.Types.Init;
 protected
-  Real preView "preview output without limitation";
+  Real preView "preview output";
   Real cropped(start = 0) "targeted output - limited output";
   Real integralPart(start = 0) "integrator state";
 initial equation
   if useI then
-    if initType == Init.SteadyState then
+    if initType == Modelica.Blocks.Types.Init.SteadyState then
       der(integralPart) = 0;
-    elseif initType == Init.InitialState then
+    elseif initType == Modelica.Blocks.Types.Init.InitialState then
       integralPart = x_start;
-    elseif initType == Init.InitialOutput then
+    elseif initType == Modelica.Blocks.Types.Init.InitialOutput then
       integralPart = (min(max(y_start, y_MinInt), y_MaxInt) - kFFInt*compInt)/kp - (u - u_m);
     end if;
   end if;
 equation
   assert(y_MaxInt>y_MinInt, "Limits are erroneous");
   e = u - u_m;
+  preView = kp*(e + integralPart) + kFFInt*compInt;
+  y = min(max(preView, y_MinInt), y_MaxInt);
+  cropped = preView - y;
   if useI then
-    preView = kp*(e + integralPart) + kFFInt*compInt;
-    y = min(max(preView, y_MinInt), y_MaxInt);
-    cropped = preView - y;
-    holdInt =(preView>y_MaxInt and e>0) or (preView<y_MinInt and e<0);
-    if antiWindup==AntiWindup.BackCalc then
+    if antiWindup==DriveControl.Types.AntiWindup.BackCalc then
       der(integralPart) = (e - cropped*kBC/kp)/Ti;
-    else//antiWindup==AntiWindup.Clamped
-      der(integralPart) = (if holdInt then 0 else e/Ti);
+    else//antiWindup==DriveControl.Types.AntiWindup.Clamped
+      der(integralPart) = (if (preView>y_MaxInt and e>0) or (preView<y_MinInt and e<0) then 0 else e/Ti);
     end if;
   else
-    preView = kp*e + kFFInt*compInt;
-    y = min(max(preView, y_MinInt), y_MaxInt);
-    cropped = preView - y;
-    holdInt = false;
     integralPart = 0;
   end if;
   annotation (

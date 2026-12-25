@@ -13,8 +13,7 @@ block KinematicP2P "Kinematic Point-to-point"
         extent={{-10,-10},{10,10}},
         rotation=270,
         origin={0,-110})));
-  parameter Modelica.Units.SI.Time t0=0
-    "Movement starts t0 after start of simulation";
+  parameter Modelica.Units.SI.Time t0=0 "Movement starts t0 after start of simulation";
   parameter Real yIni=0 "Initial position (at start of simulation)";
   parameter Real yEnd "Desired end position";
   parameter Real vIni(final min=vMin, final max=vMax)=0 "Initial speed [vMin..vMax] 1/s";

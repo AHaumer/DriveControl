@@ -8,11 +8,10 @@ block Pwm "Continuous PWM"
         rotation=270)));
   Modelica.Blocks.Nonlinear.VariableLimiter variableLimiter annotation (
     Placement(transformation(extent = {{-10, -10}, {10, 10}}, rotation=0,    origin={-30,0})));
-  Modelica.Blocks.Continuous.FirstOrder firstOrder(T=Td, initType=Modelica.Blocks.Types.Init.InitialOutput)     annotation (
+  Modelica.Blocks.Continuous.FirstOrder firstOrder(T=Td,
+    initType=Modelica.Blocks.Types.Init.InitialOutput)     annotation (
     Placement(transformation(extent = {{-10, -10}, {10, 10}}, rotation = 0, origin={30,0})));
-
-  Modelica.Blocks.Interfaces.RealInput vSrc
-    "Connector of Real input signal"
+  Modelica.Blocks.Interfaces.RealInput vSrc "Connector of Real input signal"
     annotation (Placement(transformation(extent={{-140,40},{-100,80}})));
 equation
   connect(u, variableLimiter.u)

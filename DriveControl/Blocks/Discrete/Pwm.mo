@@ -13,17 +13,18 @@ block Pwm "Pulse width modulation block"
   Modelica.Blocks.Interfaces.BooleanOutput fireR "Right leg" annotation (
     Placement(transformation(extent = {{100, -70}, {120, -50}})));
   Modelica.Blocks.Discrete.Sampler sampler(final startTime = startTime,
-                                                                        final
-      samplePeriod=1/fSw)                                                                          annotation (
+    final samplePeriod=1/fSw) annotation (
     Placement(transformation(extent = {{-10, -10}, {10, 10}}, rotation = 0, origin = {-80, 0})));
   Modelica.Blocks.Math.Division division annotation (
     Placement(transformation(extent = {{-50, 10}, {-30, -10}})));
   Modelica.Blocks.Nonlinear.Limiter limiter(uMax = +1, uMin = -1) annotation (
     Placement(transformation(extent = {{-20, -10}, {0, 10}})));
   Modelica.Blocks.Sources.Trapezoid carrier(
-    rising=0.5/fSw,                                          width = 0,
+    rising=0.5/fSw,
+    width = 0,
     falling=0.5/fSw,
-    period=1/fSw,                                                                                        startTime = startTime) annotation (
+    period=1/fSw,
+    startTime = startTime) annotation (
     Placement(transformation(extent = {{-10, 10}, {10, -10}}, rotation = 180, origin = {80, 0})));
   Modelica.Blocks.Logical.Greater greaterL annotation (
     Placement(transformation(extent = {{70, 50}, {90, 70}})));

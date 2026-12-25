@@ -17,9 +17,12 @@ model PositionControlled "Position controlled DCPM"
     annotation (Placement(transformation(extent={{20,-10},{40,10}})));
   Modelica.Mechanics.Rotational.Components.Inertia loadInertia(J = driveData.JL) annotation (
     Placement(transformation(extent = {{50, -10}, {70, 10}})));
-  Modelica.Mechanics.Rotational.Sources.TorqueStep loadTorque(stepTorque = -driveData.tauNominal, offsetTorque = 0, startTime = 0.7) annotation (
+  Modelica.Mechanics.Rotational.Sources.TorqueStep loadTorque(
+    stepTorque = -driveData.tauNominal,
+    offsetTorque = 0,
+    startTime = 0.7) annotation (
     Placement(transformation(extent = {{100, -10}, {80, 10}})));
-  Blocks.Discrete.LimitedPI          currentController(
+  Blocks.Discrete.LimitedPI currentController(
     samplePeriod=driveData.TS,
     startTime=0.001*driveData.TS,
     kp=driveData.kpI,

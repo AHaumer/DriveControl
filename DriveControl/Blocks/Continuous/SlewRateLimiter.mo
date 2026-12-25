@@ -2,32 +2,28 @@ within DriveControl.Blocks.Continuous;
 block SlewRateLimiter "Limits the slew rate of a signal"
   extends Modelica.Blocks.Interfaces.SISO;
   import Modelica.Constants.small;
-  import Modelica.Blocks.Types.Init;
-  import DriveControl.Types.Limitation;
-  parameter Limitation limitation=Limitation.Constant "Type of slope limits";
+  parameter DriveControl.Types.Limitation limitation=DriveControl.Types.Limitation.Constant "Type of slope limits";
   parameter Real Rising( min=small)=1
     "Maximum rising slew rate [+small..+inf) [1/s]"
-    annotation(Dialog(enable=limitation==Limitation.Constant));
+    annotation(Dialog(enable=limitation==DriveControl.Types.Limitation.Constant));
   parameter Real Falling(max=-small) = -Rising
     "Maximum falling slew rate (-inf..-small] [1/s]"
-    annotation(Dialog(enable=limitation==Limitation.Constant));
-  parameter SI.Time Td(min=small)=0.001
-    "Derivative time constant";
-  parameter Init initType=Init.SteadyState
+    annotation(Dialog(enable=limitation==DriveControl.Types.Limitation.Constant));
+  parameter SI.Time Td(min=small)=0.001 "Derivative time constant";
+  parameter Modelica.Blocks.Types.Init initType=Modelica.Blocks.Types.Init.SteadyState
     "Type of initialization (SteadyState implies y = u)"
     annotation (Evaluate=true, Dialog(group="Initialization"));
   parameter Real y_start=0 "Initial or guess value of output (= state)"
     annotation (Dialog(group="Initialization"));
   parameter Boolean strict=false "= true, if strict limits with noEvent(..)"
     annotation (Evaluate=true, Dialog(tab="Advanced"));
-  Modelica.Blocks.Interfaces.RealInput rising=risingI if not limitation==Limitation.Constant
+  Modelica.Blocks.Interfaces.RealInput rising=risingI if not limitation==DriveControl.Types.Limitation.Constant
     annotation (Placement(
         transformation(
         extent={{-20,-20},{20,20}},
         origin={-60,-120},
         rotation=90)));
-  Modelica.Blocks.Interfaces.RealInput falling=fallingI
-    if not limitation==Limitation.Constant and not limitation==Limitation.Symmetric
+  Modelica.Blocks.Interfaces.RealInput falling=fallingI if limitation==DriveControl.Types.Limitation.Variable
     annotation (Placement(
         transformation(
         extent={{-20,-20},{20,20}},
@@ -38,17 +34,17 @@ protected
   Real risingI;
   Real fallingI;
 initial equation
-  if initType == Init.SteadyState then
+  if initType == Modelica.Blocks.Types.Init.SteadyState then
     y = u;
-  elseif initType == Init.InitialState or initType == Init.InitialOutput then
+  elseif initType == Modelica.Blocks.Types.Init.InitialState or initType == Modelica.Blocks.Types.Init.InitialOutput then
     y = y_start;
   end if;
 equation
-  if limitation==Limitation.Constant then
+  if limitation==DriveControl.Types.Limitation.Constant then
     risingI = Rising;
     fallingI= Falling;
   end if;
-  if limitation==Limitation.Symmetric then
+  if limitation==DriveControl.Types.Limitation.Symmetric then
     fallingI= -risingI;
   end if;
   if strict then

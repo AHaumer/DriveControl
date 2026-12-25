@@ -1,22 +1,19 @@
 within DriveControl.Blocks;
 block GenericSpeedController "Speed controller for GenericDrive"
   extends Modelica.Blocks.Interfaces.SISO;
-  import Modelica.Blocks.Types.Init;
-  import DriveControl.Types.AntiWindup;
   parameter DriveControl.DataRecords.GenericDriveData driveData annotation (
       choicesAllMatching=true, Placement(transformation(extent={{-10,60},{10,80}})));
-  parameter AntiWindup antiWindup=AntiWindup.BackCalc "Type of Ant-Windup"
+  parameter DriveControl.Types.AntiWindup antiWindup=DriveControl.Types.AntiWindup.BackCalc "Type of Ant-Windup"
     annotation (Dialog(group="Anti-Windup"));
   parameter Real kBC(final min=100*Modelica.Constants.eps)=1 "Factor for back-calculation"
-    annotation(Dialog(group="Anti-Windup", enable=antiWindup==AntiWindup.BackCalc));
+    annotation(Dialog(group="Anti-Windup", enable=antiWindup==DriveControl.Types.AntiWindup.BackCalc));
   parameter Modelica.Blocks.Types.Init initType=Modelica.Blocks.Types.Init.NoInit
     "Type of initialization (1: no init, 2: steady state, 3: initial state, 4: initial output)"
     annotation(Evaluate=true, Dialog(group="Initialization"));
   parameter Real x_start=0 "Initial or guess value of state"
-    annotation (Dialog(group="Initialization"));
+    annotation (Dialog(group="Initialization", enable=initType==Modelica.Blocks.Types.Init.InitialState));
   parameter Real y_start=0 "Initial value of output"
-    annotation(Dialog(enable=initType == Init.SteadyState or initType == Init.InitialOutput, group=
-          "Initialization"));
+    annotation(Dialog(group="Initialization", enable=initType==Modelica.Blocks.Types.Init.InitialOutput));
   Modelica.Blocks.Interfaces.RealInput u_m "Connector of measured signal"
     annotation (Placement(transformation(
         extent={{-20,-20},{20,20}},

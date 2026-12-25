@@ -15,13 +15,13 @@ model TestDynamicLimits "Test the speed controlled GenericDrive"
   Modelica.Blocks.Sources.Pulse wRef(
     amplitude=1.5*driveData.wBase,
     period=1,
-    nperiod=1,                                             startTime=0.1)
+    nperiod=1,
+    startTime=0.1)
     annotation (Placement(transformation(extent={{-60,20},{-40,40}})));
-  Blocks.GenericSpeedController speedController(driveData=driveData, initType=
-        Modelica.Blocks.Types.Init.InitialOutput)
+  Blocks.GenericSpeedController speedController(driveData=driveData,
+    initType=Modelica.Blocks.Types.Init.InitialOutput)
     annotation (Placement(transformation(extent={{-30,20},{-10,40}})));
-  Modelica.Electrical.Machines.Utilities.Coupling
-                      coupling
+  Modelica.Electrical.Machines.Utilities.Coupling coupling
     annotation (Placement(transformation(extent={{20,-10},{40,10}})));
 equation
   connect(speedController.y, drive.tauRef)

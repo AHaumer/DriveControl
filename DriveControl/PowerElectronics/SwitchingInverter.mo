@@ -30,7 +30,7 @@ model SwitchingInverter "Inverter with switching PE"
         extent={{-10,-10},{10,10}},
         rotation=270,
         origin={-50,0})));
-  Modelica.Blocks.Discrete.Sampler samplerI2(samplePeriod=TS,      startTime = startTime) annotation (
+  Modelica.Blocks.Discrete.Sampler samplerI2(samplePeriod=TS, startTime = startTime) annotation (
     Placement(transformation(extent = {{-10, 10}, {10, -10}}, rotation = 270, origin = {50, 0})));
   Blocks.Discrete.Mean meanV2(samplePeriod=TS, startTime=startTime) annotation
     (Placement(transformation(

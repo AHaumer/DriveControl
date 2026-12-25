@@ -2,19 +2,17 @@ within DriveControl.Blocks.Discrete;
 block LimitedPI  "Discrete limited PI-controller with anti-windup and optional feed-forward"
   extends BaseClasses.PartialLimitedPI;
   extends Modelica.Blocks.Interfaces.DiscreteBlock;
-  import DriveControl.Types.AntiWindup;
-  import Modelica.Blocks.Types.Init;
 protected
   discrete Real preView "preview output without limitation";
   discrete Real cropped(start = 0) "targeted output - limited output";
   discrete Real integralPart(start = 0) "integrator state";
 initial equation
   if useI then
-    if initType == Init.SteadyState then
+    if initType == Modelica.Blocks.Types.Init.SteadyState then
       e = 0;
-    elseif initType == Init.InitialState then
+    elseif initType == Modelica.Blocks.Types.Init.InitialState then
       integralPart = x_start;
-    elseif initType == Init.InitialOutput then
+    elseif initType == Modelica.Blocks.Types.Init.InitialOutput then
       integralPart = (min(max(y_start, y_MinInt), y_MaxInt) - kFFInt*compInt)/kp - (u - u_m);
     end if;
   end if;
@@ -23,23 +21,21 @@ equation
   assert(y_MaxInt>y_MinInt, "Limits are erroneous");
 algorithm
   when {sampleTrigger, initial()} then
-    e :=u - u_m;
+    e := u - u_m;
     if useI then
       //preview output with explicit Euler without influence of limitation
       preView := kp*(e + pre(integralPart) + e*samplePeriod/Ti) + kFFInt*compInt;
       cropped := preView - min(max(preView, y_MinInt), y_MaxInt);
-      holdInt :=(preView>y_MaxInt and e>0) or (preView<y_MinInt and e<0);
       //explicit Euler with influence of previewed limitation
-      if antiWindup==AntiWindup.BackCalc then
+      if antiWindup==DriveControl.Types.AntiWindup.BackCalc then
         integralPart := pre(integralPart) + (e - cropped*kBC/kp)*samplePeriod/Ti;
-      else//antiWindup==AntiWindup.Clamped
+      else//antiWindup==DriveControl.Types.AntiWindup.Clamped
         integralPart := pre(integralPart) +
-          (if holdInt then 0 else e*samplePeriod/Ti);
+          (if (preView>y_MaxInt and e>0) or (preView<y_MinInt and e<0) then 0 else e*samplePeriod/Ti);
       end if;
     else
       preView := kp*e + kFFInt*compInt;
       cropped := preView - min(max(preView, y_MinInt), y_MaxInt);
-      holdInt := false;
       integralPart :=0;
     end if;
     y := min(max((kp*(e + integralPart) + kFFInt*compInt), y_MinInt), y_MaxInt);

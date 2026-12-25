@@ -16,9 +16,12 @@ model CurrentControlled "Current controlled DCPM"
     annotation (Placement(transformation(extent={{20,-10},{40,10}})));
   Modelica.Mechanics.Rotational.Components.Inertia loadInertia(J = driveData.JL) annotation (
     Placement(transformation(extent = {{50, -10}, {70, 10}})));
-  Modelica.Mechanics.Rotational.Sources.LinearSpeedDependentTorque loadTorque(tau_nominal = -driveData.tauNominal, TorqueDirection = false, w_nominal = driveData.wNominal) annotation (
+  Modelica.Mechanics.Rotational.Sources.LinearSpeedDependentTorque loadTorque(
+    tau_nominal = -driveData.tauNominal,
+    TorqueDirection = false,
+    w_nominal = driveData.wNominal) annotation (
     Placement(transformation(extent = {{100, -10}, {80, 10}})));
-  Blocks.Continuous.LimitedPI          currentController(
+  Blocks.Continuous.LimitedPI currentController(
     kp=driveData.kpI,
     Ti=driveData.TiI,
     feedForward=DriveControl.Types.FeedForward.Constant,

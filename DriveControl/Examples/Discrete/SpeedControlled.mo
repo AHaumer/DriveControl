@@ -18,7 +18,9 @@ model SpeedControlled "Speed controlled DCPM"
   Modelica.Mechanics.Rotational.Components.Inertia loadInertia(J = driveData.JL) annotation (
     Placement(transformation(extent = {{50, -10}, {70, 10}})));
   Modelica.Mechanics.Rotational.Sources.TorqueStep loadTorque(
-    stepTorque=-driveData.tauNominal,                                                             offsetTorque = 0, startTime = 0.7) annotation (
+    stepTorque=-driveData.tauNominal,
+    offsetTorque = 0,
+    startTime = 0.7) annotation (
     Placement(transformation(extent = {{100, -10}, {80, 10}})));
   Blocks.Discrete.LimitedPI          currentController(
     samplePeriod=driveData.TS,

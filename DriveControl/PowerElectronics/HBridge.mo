@@ -19,21 +19,49 @@ model HBridge "Model of a H-bridge"
     Placement(transformation(extent = {{-20, -20}, {20, 20}}, rotation = 90, origin = {-60, -120})));
   Modelica.Blocks.Interfaces.BooleanInput fire_n "Firing signal of negative potential transistor" annotation (
     Placement(transformation(extent = {{-20, -20}, {20, 20}}, rotation = 90, origin = {60, -120})));
-  Modelica.Electrical.Analog.Ideal.IdealGTOThyristor transistorHS_p(final Ron = RonTransistor, final Goff = GoffTransistor, final Vknee = VkneeTransistor, final useHeatPort = false) annotation (
+  Modelica.Electrical.Analog.Ideal.IdealGTOThyristor transistorHS_p(
+    final Ron = RonTransistor,
+    final Goff = GoffTransistor,
+    final Vknee = VkneeTransistor,
+    final useHeatPort = false) annotation (
     Placement(transformation(extent = {{-10, -10}, {10, 10}}, rotation = 270, origin = {-60, 30})));
-  Modelica.Electrical.Analog.Ideal.IdealDiode diodeHS_p(final Ron = RonDiode, final Goff = GoffDiode, final Vknee = VkneeDiode, final useHeatPort = false) annotation (
+  Modelica.Electrical.Analog.Ideal.IdealDiode diodeHS_p(
+    final Ron = RonDiode,
+    final Goff = GoffDiode,
+    final Vknee = VkneeDiode,
+    final useHeatPort = false) annotation (
     Placement(transformation(extent = {{-10, -10}, {10, 10}}, rotation = 90, origin = {-80, 30})));
-  Modelica.Electrical.Analog.Ideal.IdealGTOThyristor transistorLS_p(final Ron = RonTransistor, final Goff = GoffTransistor, final Vknee = VkneeTransistor, final useHeatPort = false) annotation (
+  Modelica.Electrical.Analog.Ideal.IdealGTOThyristor transistorLS_p(
+    final Ron = RonTransistor,
+    final Goff = GoffTransistor, final Vknee = VkneeTransistor,
+    final useHeatPort = false) annotation (
     Placement(transformation(extent = {{-10, -10}, {10, 10}}, rotation = 270, origin = {-60, -30})));
-  Modelica.Electrical.Analog.Ideal.IdealDiode diodeLS_p(final Ron = RonDiode, final Goff = GoffDiode, final Vknee = VkneeDiode, final useHeatPort = false) annotation (
+  Modelica.Electrical.Analog.Ideal.IdealDiode diodeLS_p(final Ron = RonDiode,
+    final Goff = GoffDiode, final Vknee = VkneeDiode, final useHeatPort = false) annotation (
     Placement(transformation(extent = {{-10, -10}, {10, 10}}, rotation = 90, origin = {-80, -30})));
-  Modelica.Electrical.Analog.Ideal.IdealGTOThyristor transistorHS_n(final Ron = RonTransistor, final Goff = GoffTransistor, final Vknee = VkneeTransistor, final useHeatPort = false) annotation (
+  Modelica.Electrical.Analog.Ideal.IdealGTOThyristor transistorHS_n(
+    final Ron = RonTransistor,
+    final Goff = GoffTransistor,
+    final Vknee = VkneeTransistor,
+    final useHeatPort = false) annotation (
     Placement(transformation(extent = {{-10, 10}, {10, -10}}, rotation = 270, origin = {60, 30})));
-  Modelica.Electrical.Analog.Ideal.IdealDiode diodeHS_n(final Ron = RonDiode, final Goff = GoffDiode, final Vknee = VkneeDiode, final useHeatPort = false) annotation (
+  Modelica.Electrical.Analog.Ideal.IdealDiode diodeHS_n(
+    final Ron = RonDiode,
+    final Goff = GoffDiode,
+    final Vknee = VkneeDiode,
+    final useHeatPort = false) annotation (
     Placement(transformation(extent = {{-10, 10}, {10, -10}}, rotation = 90, origin = {80, 30})));
-  Modelica.Electrical.Analog.Ideal.IdealGTOThyristor transistorLS_n(final Ron = RonTransistor, final Goff = GoffTransistor, final Vknee = VkneeTransistor, final useHeatPort = false) annotation (
+  Modelica.Electrical.Analog.Ideal.IdealGTOThyristor transistorLS_n(
+    final Ron = RonTransistor,
+    final Goff = GoffTransistor,
+    final Vknee = VkneeTransistor,
+    final useHeatPort = false) annotation (
     Placement(transformation(extent = {{-10, 10}, {10, -10}}, rotation = 270, origin = {60, -30})));
-  Modelica.Electrical.Analog.Ideal.IdealDiode diodeLS_n(final Ron = RonDiode, final Goff = GoffDiode, final Vknee = VkneeDiode, final useHeatPort = false) annotation (
+  Modelica.Electrical.Analog.Ideal.IdealDiode diodeLS_n(
+    final Ron = RonDiode,
+    final Goff = GoffDiode,
+    final Vknee = VkneeDiode,
+    final useHeatPort = false) annotation (
     Placement(transformation(extent = {{-10, 10}, {10, -10}}, rotation = 90, origin = {80, -30})));
   Modelica.Blocks.Logical.Not not_p annotation (
     Placement(transformation(extent = {{-20, -50}, {-40, -30}})));
